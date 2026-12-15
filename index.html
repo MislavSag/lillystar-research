@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lillystar — Momentum u niskom režimu</title>
+<meta name="description" content="Interaktivno istraživanje strategije Lillystar. Usporedite pet načina upravljanja momentumom, pragove volatilnosti, troškove i rezultate triju tržišnih režima od 2018. do 2026.">
+<meta name="theme-color" content="#081941">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script src="study.js" defer></script><script src="explore.js" defer></script>
+</head>
+<body id="vrh">
+<a class="skip" href="#pregled">Preskoči na rezultate</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header><div class="wrap bar">
+<a class="word" href="#vrh"><img src="mark.svg" width="32" height="32" alt="">Lillystar</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Izbornik"><i></i><i></i></button>
+<nav id="nav" aria-label="Glavni izbornik">
+<a href="#pregled">Rezultati</a><a href="#momentum">Momentum</a><a href="#pragovi">Pragovi</a><a href="#dnevnik">Dnevnik</a><a href="#metoda">Metodologija</a>
+</nav>
+<a class="button" href="#podaci"><svg><use href="#down"/></svg>Podaci<span> CSV</span></a>
+</div></header>
+<main>
+<section class="hero"><canvas id="wave" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="label"><b></b> Istraživački izvještaj <em></em> 15. prosinca 2026.</div>
+<h1>Momentum u<br>niskom režimu</h1>
+<p>Što se događa kad u tjednima niske volatilnosti umjesto košarice LILY biramo dionice s najjačim i najslabijim trendom?</p>
+<div class="kpis"><div><strong>1,992</strong><span>Sharpe u niskom režimu</span></div><div><strong>1,623</strong><span>Sharpe cijele strategije</span></div><div><strong>29,36&thinsp;%</strong><span>Godišnji složeni prinos</span></div></div>
+<div class="heroNote">Simulacija u QuantConnectu uz optimizaciju troškova &nbsp;·&nbsp; 2. 1. 2018. – 2. 9. 2026.</div>
+</div></section>
+<noscript>Za interaktivne grafikone uključite JavaScript. <a href="results.csv">Preuzmite tablicu rezultata.</a></noscript>
+<section class="wrap block" id="pregled">
+<div class="heading"><div><div class="kicker">QuantConnect · 2.179 burzovnih dana</div><h2>Kako je rastao portfelj?</h2></div>
+<div class="tabs" id="chartModes" aria-label="Mjera na grafikonu"><button data-mode="nav" aria-pressed="true">Vrijednost</button><button data-mode="low" aria-pressed="false">Niski režim</button><button data-mode="dd" aria-pressed="false">Pad od vrha</button></div></div>
+<div class="box chartbox">
+<div class="row"><div><h3 id="chartTitle">Vrijednost početnih 100 USD</h3><span class="hint" id="chartSub">Reinvestirani prinosi svih triju režima</span></div><label class="picker"><span class="sr">Odaberi strategiju</span><select id="focus"></select></label></div>
+<div class="legend" id="legend"></div>
+<div id="plot" role="group" aria-label="Kretanje portfelja na kraju mjeseca"></div>
+<div class="chartfoot"><span id="readout" aria-live="polite"></span><button class="link" id="showall">Prikaži svih pet verzija</button></div>
+</div>
+<details class="fold"><summary>Godišnji prinosi svih verzija, SPY-a i bezrizične imovine</summary><div id="annual"></div><p class="hint">Za 2026. prikazan je prinos do 2. rujna. SPY je pasivna usporedba s dividendama. RF predstavlja kumuliranu dnevnu bezrizičnu stopu.</p></details>
+<details class="fold"><summary>Koliko smo zaradili samo u danima niskog režima?</summary><p>Za svaku godinu povezali smo prinose dana kada smo držali momentum. Najbolja je bila 2021., kad je optimizacija u 48 aktivnih dana donijela 20,42 %. U 2022. nije bilo nijednog dana momentuma. SPY i bezrizičnu imovinu računamo na istim datumima.</p><div id="activeTable"></div><p class="hint">Ovo su složeni prinosi za odabrane dane bez dodatnog dana izlaska. Prinosi nisu preračunani na cijelu godinu.</p></details>
+<p class="intro">U pet ispravljenih simulacija režim biramo na kraju svakog tjedna. Mijenjamo samo upravljanje momentumom. <strong>Najviši Sharpe ostvarila je dnevna provjera isplativosti trgovanja.</strong> Obvezni dnevni rebalans imao je najniži Sharpe.</p>
+<div class="row"><h3>Pet načina upravljanja momentumom</h3><a class="dl" href="results.csv" download><svg><use href="#down"/></svg>CSV</a></div>
+<div id="comparison"></div>
+<p class="hint">Nalozi obuhvaćaju cijeli portfelj. Stupac „S izlaskom” dodaje svakom razdoblju momentuma prvi dan nakon izlaska. Rebalansi broje samo pune promjene momentuma. Svi Sharpeovi omjeri u glavnoj usporedbi godišnji su, nakon modeliranih troškova i dnevne bezrizične stope.</p>
+<div class="finding"><div><strong>+0,045</strong><span>Razlika ukupnog Sharpea</span></div><p>Optimizacija je bila bolja od pravila 90 % i 20/5 u <b>15 od 23</b> razdoblja momentuma kad uključimo i prvi dan izlaska. Procijenjeni 95-postotni interval razlike iznosi <b>−0,087 do +0,183</b>. Obuhvaća nulu pa prednost ostaje neizvjesna. U lokalnoj provjeri redoslijed se obrnuo, 1,484 prema 1,489.</p></div>
+<details class="fold"><summary>Koliko su rezultati osjetljivi na troškove i godine?</summary><div id="stress"></div><p>U lokalnoj simulaciji R koristimo 5 baznih bodova klizanja, provizije IB-a i godišnju posudbu od 3 %. U stresu koristimo 10 baznih bodova, posudbu od 10 % i ograničavamo kratku poziciju na 0,1 % prosječnog dnevnog prometa. Stupci za novije razdoblje i izostavljanje 2021. koriste ispravljene rezultate QuantConnecta.</p></details>
+</section>
+<section class="band" id="rezimi"><div class="wrap block">
+<div class="kicker">Tjedna provjera volatilnosti</div><h2>Tri režima iste strategije</h2>
+<p class="intro">Za svaki tjedan usporedimo volatilnost SPY-a tijekom prethodnog 21 burzovnog dana s dotadašnjom poviješću. Percentil opisuje koliko je tržište mirno u odnosu na vlastitu prošlost. Promjena se izvršava na sljedećem otvaranju.</p>
+<div id="regimes" aria-label="Režim za detaljni prikaz"></div>
+<div id="regimeDetail" aria-live="polite"></div>
+<p class="hint">Iznosi za optimiziranu varijantu odnose se na dane kada je pojedini dio portfelja aktivan. Sharpe cijele strategije računa se iz jedinstvenog niza dnevnih prinosa. Prosjek triju omjera dao bi pogrešan rezultat.</p>
+<details class="fold"><summary>Može li faktor poboljšati srednji režim?</summary>
+<p>U lokalnoj usporedbi zamjenjujemo košaricu LILY jednim ETF-om ili 50 % košarice ulažemo u taj ETF. Ostale režime zadržavamo. Pri dodatnom klizanju od jednog baznog boda kombinacija LILY i DGRO podigla je ukupni Sharpe s 1,617 na 1,641. Pobijedila je u 20 od 41 razdoblja. Interval razlike od −0,044 do +0,100 obuhvaća nulu.</p>
+<div class="row"><label for="midCost">Dodatan trošak po transakciji</label><label class="picker"><select id="midCost"><option value="0">0 baznih bodova</option><option value="1" selected>1 bazni bod</option><option value="5">5 baznih bodova</option></select></label></div>
+<div id="middle"></div><p class="hint">Srednji režim uključuje četiri početna dana u košarici LILY. Strogi uzorak obuhvaća 791 dan. Uzorak za usporedbu s početnim danima ima 795 dana. Akademski faktor profitabilnosti RMW dao je prosječno 7,64 % godišnje prije troškova, a od 2023. −0,88 %. To je zasebna dijagnostika.</p>
+</details></div></section>
+<section id="momentum" class="wrap block">
+<div class="kicker">Izbor dionica · IWV</div><h2>Kako biramo pobjednike i gubitnike?</h2>
+<p class="intro">Tražimo trend među sličnim kompanijama. Klastere rangiramo prema prosječnom prinosu tijekom prethodnih 12 mjeseci uz preskakanje zadnjeg mjeseca. Unutar svakog odabranog klastera tražimo dionice čiji je momentum teško objasniti uobičajenim faktorima.</p>
+<div class="steps"><div><div class="mini groups" aria-hidden="true"></div><h3>40 klastera</h3><p>Godišnji odabir među šest algoritama i četiri broja klastera u ovoj je povijesti izdvojio hijerarhijsko grupiranje s kosinusnom udaljenošću i prosječnom vezom.</p></div>
+<div><div class="mini bars" aria-hidden="true"></div><h3>3 vršna i 3 donja</h3><p>Biramo tri klastera s najvećim rastom i tri s najslabijim prinosom. Cjenovne varijable pri grupiranju imaju množitelj 0,50. Članstvo se obnavlja mjesečno.</p></div>
+<div><div class="mini dots" aria-hidden="true"></div><h3>Do 9 dugih i 9 kratkih</h3><p>Po tri dionice iz svakoga. Krećemo od jednakih težina i usklađujemo tržišne bete. Po strani dopuštamo najviše tri dionice iz iste industrije i šest iz istog sektora.</p></div></div>
+<details class="fold"><summary>Što ulazi u klastere i što znači kompozit FF5?</summary><p>Deset fundamentalnih varijabli opisuje poslovanje kompanije, a 12 mjesečnih prinosa putanju cijene. Odvojeno računamo kompozit momentuma kao prosjek dostupnih rangova deset signala, uz najmanje šest valjanih. Oni obuhvaćaju više razdoblja rasta, rast prilagođen riziku, trend i blizinu najvišoj cijeni.</p>
+<p>Procijenimo izloženosti dionica prema tržištu, veličini, vrijednosti, profitabilnosti i ulaganjima. U presjeku dionica tim izloženostima objasnimo dio kompozita. Preostali dio, rezidual, određuje rang unutar klastera. Pozitivan rezidual znači jači momentum od očekivanog za te izloženosti. Neutralizacija tržišne bete portfelja zaseban je korak.</p></details>
+<h3 class="sub">Tri odluke koje se lako zamijene</h3>
+<div class="rules"><article><h4>Kada se mijenja režim?</h4><p>U glavnoj usporedbi na kraju svakog tjedna. Ako volatilnost izađe iz niskog režima, na idućem otvaranju prelazimo u LILY ili izravno u reversal. Takvih izravnih prijelaza bila su dva.</p></article>
+<article><h4>Kada se mijenjaju pozicije?</h4><p>Uz optimizaciju na ulasku i pri promjeni mjeseca bilo je 41 redovno preslagivanje. Od 324 ostale dnevne odluke zadržali smo portfelj 212 puta, mijenjali ga 107 puta zbog rizika i samo pet puta zbog procijenjene koristi nakon troškova.</p><div class="meter" aria-label="212 zadržavanja, 107 promjena zbog rizika, 5 zbog isplativosti"><i></i><i></i><i></i></div></article>
+<article><h4>Kako radi referentno pravilo?</h4><p>U referentnoj verziji 90 % mjerimo koliko je razlika rangova između dugih i kratkih pozicija jaka u odnosu na nov odabir. Kad padne ispod 90 % pozitivne svježe razlike, obnovimo portfelj. Pravilo 20/5 zasebno smanjuje dobitne pozicije.</p></article></div>
+<details class="fold"><summary>Optimizacija nalik pristupu QAutoML, rebalans i prodaja po razinama</summary>
+<p>Optimizator uspoređuje stari i novi portfelj uz procjenu rizika iz 63 prethodna dana. Pola procjene kovarijance dolazi iz uzoračke matrice, pola iz njezine dijagonale. Ograničenja uključuju 15 % po dionici, bruto izloženost 155 % i apsolutnu betu ispod 0,10. U 103 od 107 prisilnih promjena prekoračena je granica bete. Ovo je optimizacija pozicija s postojećim signalom bez novih predviđanja modela. Kombinirana varijanta prvo primjenjuje pravilo 90 %, zatim optimizaciju, a bez punog rebalansa primjenjuje postupne izlaze.</p>
+<p>Kod pravila 20/5 mjerimo prilagođenu cijenu od otvaranja posljednjeg punog rebalansa. Na rastu od 20, 40 i 60 % prodajemo po približno četvrtinu početnih dionica duge pozicije. Na padu od 5, 10 i 15 % otkupljujemo četvrtine kratke pozicije. Povratak cijene ne vraća prodane dionice. Puni rebalans ima prednost i postavlja nove razine. Signal koristi prethodno zatvaranje. Trguje se na idućem otvaranju.</p></details>
+</section>
+<section class="band" id="pragovi"><div class="wrap block">
+<div class="kicker">Interaktivna provjera · mjesečni režim</div><h2>Koliko ovisimo o pragu P30?</h2>
+<p class="intro">P30 znači da je volatilnost ispod 30. percentila dotadašnje povijesti. Pomak za jedan percentil može uključiti nekoliko cijelih mjeseci. Pomaknite prag i pratite promjenu Sharpea na istom ukupnom razdoblju.</p>
+<div class="box threshold">
+<div class="row"><label for="threshold">Prag za niski režim</label><output id="qval" for="threshold">P30</output></div>
+<input id="threshold" type="range" min="25" max="35" step="1" value="30">
+<div class="ticks" id="ticks"></div>
+<div class="tabs" id="sources"><button data-mode="hard" aria-pressed="true">Lokalna strategija</button><button data-mode="pairs" aria-pressed="false">Raniji QC test</button></div>
+<div id="sens"></div><div id="sensNote" class="hint"></div>
+</div>
+<p class="intro">U lokalnoj verziji 20/5 P29 i P30 uključili su istih 16 mjeseci. P31 je uključio 19 mjeseci i ukupni Sharpe pao je s 1,591 na 1,560. Postupni prijelaz od P25 do P35 daje 1,523. Ranija provjera prometa bez djelomičnih izlaza pokazala je 282 dodatna naloga i 7,2 bazna boda dodatnog godišnjeg troška kod postupnog prijelaza.</p>
+<details class="fold"><summary>Svi pragovi od P25 do P35 i postupni prijelaz</summary><div id="fullThreshold"></div><p class="hint">Prva tri stupca su lokalne mjesečne verzije. U zadnja dva je raniji QC s mjesečnim FF5 3 + 3. Čvrsti prag uključuje ili isključuje cijeli momentum. Postupni smanjuje udio od punog do nule kroz raspon od pet percentila sa svake strane praga.</p></details>
+<details class="fold" id="signalGrid"><summary>Kupnja ili long/short kroz sve pragove</summary>
+<p>Rani lokalni mjesečni test uspoređuje različite signale i izbore modela. Odaberite skup klastera i pomaknite prag iznad tablice. Brojke prikazuju ukupni Sharpe. Različiti pristupi mijenjaju i broj dionica.</p>
+<div class="row"><label class="picker"><select id="groups" aria-label="Izbor klastera"><option value="leaders">Tri najbolja i tri najlošija</option><option value="one">Svi klasteri jednog modela</option><option value="five">Pet ponderiranih modela</option><option value="industry">Industrijsko ograničenje</option><option value="matched">Svi klasteri, modeli prije FF5</option></select></label><span id="gridQ"></span></div>
+<div id="variants"></div><p class="hint">Beta neutralno usklađuje duge i kratke pozicije. Bez shorta zadržava izvorne težine dugih pozicija. Samo kupnja koristi zasebna pravila za dugu stranu. Crtica označava kombinaciju koju test nije uključio.</p></details>
+<details class="fold"><summary>Težina cijena, veličina klastera, faktorski i fundamentalni momentum</summary>
+<div id="choices"></div>
+<p>Na verziji s obnovom pri 90 % uklanjanje cijena uz isti model smanjilo je Sharpe na 1,406. Ponovni izbor modela samo na deset fundamentalnih pokazatelja dao je 0,771. Taj drugi rezultat uključuje i promjenu odabranog modela. Množitelj je skala cjenovnih varijabli prije grupiranja, a ne udio kapitala u cijenama.</p>
+</details>
+<details class="fold"><summary>Koliko pomaže postupno zatvaranje dugih i kratkih pozicija?</summary><div id="trims"></div><p>Koraci su postoci rasta dugih i pada kratkih pozicija. U lokalnom testu nekoliko pravila postiže gotovo isti Sharpe. Pri godišnjem izboru pravila prema prethodnim rezultatima Sharpe je iznosio 1,568.</p></details>
+</div></section>
+<section class="wrap block" id="povijest"><div class="kicker">Arhiva · prije ispravka oznaka dionica</div>
+<h2>Što se promijenilo u odnosu na LILY?</h2>
+<p class="intro">U izvornom Lillystaru košarica LILY bila je aktivna ispod gornjeg praga, približno 67. percentila. Usporedba ispod odvaja učinak samog momentuma od odluke da se u niskom režimu ostane do kraja mjeseca.</p>
+<div id="legacy"></div><p class="hint">Sharpe i prinos za 336 dana koriste iste datume za svaki redak. Prinos za te dane je kumulativan. Verzija koja prisilno drži LILY tih dana zamjenjuje i 54 dana kada bi izvorna strategija izabrala reversal. To objašnjava zašto daje drukčiji rezultat od izvorne strategije.</p>
+<details class="fold"><summary>Prioritet reversala i tjedna provjera oba praga</summary><div id="gateTable"></div><p>U arhivskoj usporedbi mjesečni režim i prioritet reversala sukobili su se u četiri razdoblja, ukupno 54 dana. Kod tjedne provjere oba praga Sharpe je iznosio 1,562 prije ispravka identifikatora i 1,578 nakon ispravka.</p></details>
+<div class="warning"><b>Zašto ove brojke stoje zasebno?</b> Raniji QC testovi mogli su zamijeniti vrijednosnice pri promjeni burzovne oznake. U glavnih pet simulacija provjerili smo trajni identifikator za momentum i reversal. Mjesečni rezultat 1,679 ostaje arhivski. Iz njega ne možemo zaključiti da je mjesečni režim bolji od ispravljene tjedne verzije.</div>
+</section>
+<section class="band" id="dnevnik"><div class="wrap block"><div class="kicker">24. studenoga – 15. prosinca 2026.</div>
+<h2>Dnevnik istraživanja</h2><p class="intro">Od provjera reversala u IWV-u do faktora za srednji režim. Usporedbe vrijede unutar pojedinog zapisa jer se razdoblja, izvori cijena i pretpostavke o izvršenju razlikuju.</p>
+<div class="tools"><div id="topics" class="filters"></div><input id="query" type="search" placeholder="Pretraži istraživanja" aria-label="Pretraži istraživanja"></div>
+<div class="row diaryhead"><span class="hint" id="count" aria-live="polite"></span><button id="openEntries" class="link">Otvori sve</button></div><div id="history"></div>
+</div></section>
+<section class="wrap block" id="metoda"><div class="kicker">Izvori i ograničenja</div><h2>Kako čitati rezultate</h2>
+<div class="method"><div>
+<h3>Simulirano trgovanje</h3><p>Glavni testovi koriste QuantConnect LEAN na dnevnim podacima, početni portfelj od milijun USD, naloge za otvaranje tržišta, provizije Interactive Brokersa i klizanje od 5 baznih bodova za dionice. Za otvaranje ili povećanje kratke pozicije tražimo povijesnu dostupnost posudbe uz stopu do 10 % godišnje. Dnevne cijene ograničavaju procjenu likvidnosti pri otvaranju.</p>
+<h3>Mjerenje prinosa i rizika</h3><p>Od svakog dnevnog prinosa nakon modeliranih troškova oduzimamo istodobnu dnevnu bezrizičnu stopu iz <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html">baze Kennetha Frencha</a>. Prosjek tako dobivenih viškova dijelimo njihovom uzoračkom standardnom devijacijom i množimo s √252. CAGR označava godišnji složeni prinos. Najveći pad mjerimo iz dnevnih vrijednosti od prethodnog vrha.</p>
+<h3>Što znači rezultat u režimu?</h3><p>Za Sharpe u niskom režimu izdvajamo dane s momentumom. Kad dodamo i dane izlaska, kod optimizacije omjer pada s 1,992 na 1,596. Sveukupni prinos obuhvaća i razdoblja izvan momentuma, uključujući držanje gotovine. Krivulje na grafikonu daju mjesečne presjeke i zadnji dostupni dan.</p>
+</div><div>
+<h3>Odabir modela</h3><p>Za lokalni mjesečni model od 2015. uspoređujemo šest načina grupiranja, 5, 10, 20 ili 40 klastera te po jednu do tri grupe i dionice po grupi sa svake strane. Od 216 kombinacija 198 je strukturno moguće. Svake godine koristimo samo tada dostupne završene prinose i tražimo potpunu pokrivenost treninga. Modeli Gaussovih mješavina imali su pet neuspjelih procjena za 40 klastera i jednu za 20.</p>
+<h3>Pouzdanost</h3><p>Interval za usporedbu optimizacije s referencom dobili smo u 5.000 uparenih ponovljenih uzoraka tromjesečnih blokova. Pregledali smo mnogo varijanti na istoj povijesti. Time raste rizik slučajno dobrog izbora. Godišnji izbor na prethodnim podacima ne čini cijeli istraživački postupak neovisnim testom.</p>
+<h3>Obuhvat provjere</h3><p>Za svih pet ispravljenih simulacija iz dnevnih smo prinosa ponovno izračunali ukupni i niski Sharpe, godišnje prinose, najveći pad i završnu vrijednost. Ostali zapisi prenose rezultate pojedinih istraživanja. Ovo su povijesne simulacije. Stvarni troškovi i budući rezultati mogu se razlikovati.</p>
+</div></div>
+<div id="podaci" class="box downloads"><h3>Preuzmi rezultate</h3><p>Sažete tablice u CSV formatu koriste decimalnu točku. Prinosi su u decimalnom zapisu pa 0.10 znači 10 %. Nazivi verzija u glavnoj tablici odgovaraju oznakama ispod grafikona.</p><div id="files"></div></div>
+</section></main>
+<footer><div class="wrap row"><a class="word" href="#vrh"><img width="29" height="29" src="mark.svg" alt="">Lillystar</a><span>Istraživački izvještaj · 15. 12. 2026. · Simulirani rezultati bez investicijske preporuke</span></div></footer>
+</body></html>
