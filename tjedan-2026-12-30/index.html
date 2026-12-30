@@ -6,6 +6,7 @@
 <title>Lillystar | Tjedni pregled istraživanja, 24. – 30. prosinca 2026.</title>
 <meta name="description" content="Usporedba pet verzija Lilypada na istim datumima. Interaktivne krivulje kapitala, rezultati po godinama i sedam dana istraživanja reversala, likvidnosti i Low Riska.">
 <meta name="theme-color" content="#091c46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='10' fill='%231847f5'/%3E%3Cpath fill='white' d='M21 2q1 14 4 15t15 4q-12 1-15 4t-4 15q-1-12-4-15T2 21q12-1 15-4t4-15'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
 :root{--ink:#091c46;--text:#344866;--mute:#526685;--rule:#d8e1ef;--blue:#1748e7;--fog:#f3f7fd;--teal:#007466}
@@ -187,7 +188,15 @@ footer{padding:26px 0;font-size:14px;color:var(--mute)}footer a{text-decoration:
 <tr><td>Samo kupnje</td><td>1,168</td><td>1,220</td><td>47,1 %</td></tr>
 <tr><td>75 % / 75 %</td><td>0,734</td><td>0,381</td><td>38,6 %</td></tr>
 </tbody></table></div>
-<p>Jednaki iznosi kupnji i kratkih prodaja ostavili su pozitivnu betu od 0,381. Unutar istih klastera u prosjeku se uparilo 33,6 % težina u tjednima s dostupnim izračunom. Kod 75/75 uklanjanje pragova izlaza podiglo je Sharpe na 0,936. Kod samih kupnji rezultat je oslabio. Od šest testiranih duljina signala najbolje je prošlo pet dana.</p>
+<p>Jednaki iznosi kupnji i kratkih prodaja ostavili su pozitivnu betu od 0,381. Unutar istih klastera u prosjeku se uparilo 33,6 % težina u tjednima s dostupnim izračunom. Od šest testiranih duljina signala najbolje je prošlo pet dana. Držanje pozicije svih pet dana dalo je slabiji rezultat.</p>
+<h4>Petodnevni signal uz različite izlaze</h4>
+<div class="scroll"><table class="compact"><thead><tr><th>Pravilo</th><th>Samo kupnje</th><th>75 % / 75 %</th></tr></thead><tbody>
+<tr><td>Cilj i stop-loss</td><td>1,168</td><td>0,734</td></tr>
+<tr><td>Samo cilj dobiti</td><td>1,110</td><td>0,936</td></tr>
+<tr><td>Fiksno pet dana</td><td>0,794</td><td>0,322</td></tr>
+<tr><td>Povećanje uz širenje odstupanja</td><td>0,905</td><td>0,790</td></tr>
+</tbody></table></div>
+<p>Kod 75/75 uklanjanje stop-lossa uz zadržavanje cilja dobiti podiglo je Sharpe na 0,936. Kod samih kupnji rezultat je oslabio. Kad smo posebno za režim birali modele klasteriranja, uz izvorni cilj i stop-loss ostvarili smo 1,108 za kupnje i 0,592 za 75/75.</p>
 <p class="note">Osnovni test uključuje 5 baznih bodova proklizavanja po trgovini, proviziju i godišnjih 3 % na posuđene dionice. To je simulacija dostupnosti i troškova.</p>
 <h4>Podaci o institucionalnim vlasnicima</h4>
 <p>Formirali smo klastere i uz osam komponenti vlasništva. Potom smo odvojeno mjerili koliko su upravitelji smanjili pozicije između dvaju tromjesečja u odnosu na promet dionicom. Koristili smo odgodu od 90 dana. Kvartalne prijave ne otkrivaju ni dan izvršenja ni motiv prodaje.</p>
@@ -205,6 +214,7 @@ footer{padding:26px 0;font-size:14px;color:var(--mute)}footer a{text-decoration:
 <p>Strategija je mogla kupiti do deset dionica, ali u aktivnim trenucima prosjek je bio tek 4,3. Kad je prošla samo jedna dionica, mogla je dobiti sav kapital. Sharpe <strong>1,521</strong> mjeri samo srednji režim. Uključimo li ostale dane prema načinu držanja gotovine u tom testu, iznosi <strong>0,900</strong>.</p>
 <div class="scroll" id="caps" tabindex="0"></div>
 <p>Ograničenje od 10 % po dionici smanjilo je rizik pojedinačne pozicije i učinak najboljih odabira. Popunjavanje slobodnog dijela Low Riskom nije vratilo početni rezultat. Stupac pada prikazuje najgori pad cijelog simuliranog portfelja.</p>
+<p>U zasebnom testu širine portfelja s jednakim težinama, na istih 885 dana IWV-a, Sharpe u srednjem režimu iznosio je 1,018 uz 10 dionica, 0,660 uz 20, 0,466 uz 30 te 0,400 uz 50 dionica. Širenje odabira uključivalo je sve slabije rangirane kandidate.</p>
 <div class="subgrid"><div><h4>Više dionica i različite težine</h4><p>Uz širi odabir do 15 dionica u jednoj smo varijanti prosječno dobili 12,9 pozicija. U srednjem režimu Sharpe je bio 1,037 uz jednake težine i 1,101 uz promjenjive težine. Istodobno se promijenio i skup prihvatljivih dionica.</p></div>
 <div><h4>Opcije umjesto dionice</h4><p>Od 749 osnovnih signala za 382 smo imali usporedivu kupovnu opciju. Na tim je slučajevima prosjek po transakciji bio +0,81 % za dionicu i −2,25 % za opciju po jedinici početne delta izloženosti. Pokriće je djelomično. Provjerili smo i opcijske raspone.</p></div></div>
 <h4>Novi klasteri i zajednička verzija</h4>
@@ -260,6 +270,7 @@ footer{padding:26px 0;font-size:14px;color:var(--mute)}footer a{text-decoration:
 </div></div>
 <details><summary>Kako se bira broj klastera i dionica?</summary><div class="inside">
 <p>Q2 kvartalno grupira dionice prema sličnosti prinosa nakon uklanjanja utjecaja SPY-a tijekom 126 dana. Hijerarhijsko stablo reže po zadanom pragu. Broj grupa može se mijenjati. Među dionicama iz najnižih 10 % po riziku dopušta najviše dvije po zastupljenoj grupi. Broj pozicija zato može biti veći ili manji od 20.</p>
+<p>Na IWV-u u srednjem režimu od 2010. do 2025. ograničenje na jednu, dvije ili tri dionice po grupi dalo je Sharpe 1,299, 1,347 i 1,325. Kad smo dodali kratke pozicije bez gornje granice bete, omjer 85/15 ostvario je 0,874, omjer 75/25 oko 0,60, a omjer 50/50 oko −1,08.</p>
 <p>Posebno smo usporedili rezidualne i fundamentalne klastere, broj dionica po grupi i uključivanje kratke strane. U lokalnoj provjeri s jednakim početnim uvjetima fiksni Q2 imao je viši Sharpe od godišnjeg izbora kombinacije modela i broja dionica na sva tri skupa. U završnom QC testu Q2 zato koristi fiksno pravilo i vlastite klastere.</p>
 <div class="scroll"><table class="compact"><thead><tr><th>Skup</th><th>Razdoblje</th><th>Q2</th><th>Godišnji izbor</th></tr></thead><tbody><tr><td>IWV</td><td>2015.–2025.</td><td>0,921</td><td>0,770</td></tr><tr><td>L2000</td><td>2008.–2025.</td><td>1,115</td><td>0,844</td></tr><tr><td>S&amp;P 500</td><td>2008.–2025.</td><td>0,850</td><td>0,760</td></tr></tbody></table></div>
 <p class="note">Zasebna lokalna provjera od prve dostupne godine odabira. Datumi i početno stanje razlikuju se od gornje usporedbe s Lillyjem.</p></div></details>
